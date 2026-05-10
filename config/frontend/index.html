@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentHub X</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fas fa-graduation-cap"></i>
+
+            <span>StudentHub </span>
+
+        </div>
+<nav>
+
+    <a class="active"
+       onclick="scrollToDashboard()">
+
+        <i class="fas fa-chart-line"></i>
+
+        Dashboard
+
+    </a>
+
+    <a onclick="scrollToStudents()">
+
+        <i class="fas fa-user-graduate"></i>
+
+        Students
+
+    </a>
+
+    <a onclick="saveAllToMongoDB()">
+
+        <i class="fas fa-database"></i>
+
+        MongoDB
+
+    </a>
+
+</nav>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Student Dashboard</h1>
+
+                <p>Advanced Student Management System</p>
+
+            </div>
+
+            <button class="add-btn" onclick="openModal()">
+
+                <i class="fas fa-plus"></i>
+
+                Add Student
+
+            </button>
+
+        </header>
+
+<section class="stats-grid" id="dashboardSection">
+
+    <div class="stat-card">
+
+        <h3>Total Admissions</h3>
+
+        <span id="totalAdmissions">777</span>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>Total Students</h3>
+
+        <span id="totalStudents">879</span>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>Total Courses</h3>
+
+        <span id="totalCourses">6</span>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>Total Placements</h3>
+
+        <span id="totalPlacements">200</span>
+
+    </div>
+
+</section>
+
+
+
+        <!-- TABLE -->
+
+       <section class="table-container"
+         id="studentsSection">
+
+            <div class="table-top">
+
+                <h2>Student Records</h2>
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search student...">
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Name</th>
+
+                        <th>Email</th>
+
+                        <th>Course</th>
+
+                        <th>Grade</th>
+
+                        <th>Status</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentsTableBody">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL -->
+
+    <div class="modal" id="studentModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Add Student</h2>
+
+                <button class="close-btn"
+                        onclick="closeModal()">
+
+                    <i class="fas fa-times"></i>
+
+                </button>
+
+            </div>
+
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+
+                        <label>Name</label>
+
+                        <input type="text"
+                               id="studentName"
+                               required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Email</label>
+
+                        <input type="email"
+                               id="studentEmail"
+                               required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Course</label>
+
+                        <select id="studentCourse">
+
+                            <option>BCA</option>
+                            <option>BTech</option>
+                            <option>BBA</option>
+                            <option>BSc</option>
+                            <option>BA</option>
+                            <option>BCom</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Grade</label>
+
+                        <input type="number"
+                               id="studentGrade">
+
+                    </div>
+
+
+                    <div class="input-group full-width">
+
+                        <label>Status</label>
+
+                        <select id="studentStatus">
+
+                            <option value="active">Active</option>
+
+                            <option value="inactive">Inactive</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-buttons">
+
+                    <button type="submit"
+                            class="primary-btn">
+
+                        Save Student
+
+                    </button>
+
+                    <button type="button"
+                            class="mongo-btn"
+                            onclick="saveToMongoDB()">
+
+                        Save MongoDB
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
